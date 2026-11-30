@@ -1,4 +1,3 @@
-
 [
   {
     "id": "annie",
@@ -48,6 +47,56 @@
     "health": 605,
     "armor": 32,
     "magicResist": 30,
+    "rawDamage": 1000
+  },
+  {
+    "id": "malphite",
+    "name": "Malphite",
+    "role": "Top-lane Tank",
+    "type": "magic",
+    "health": 644,
+    "armor": 37,
+    "magicResist": 28,
+    "rawDamage": 1000
+  },
+  {
+    "id": "amumu",
+    "name": "Amumu",
+    "role": "Jungle Tank",
+    "type": "magic",
+    "health": 685,
+    "armor": 30,
+    "magicResist": 32,
+    "rawDamage": 1000
+  },
+  {
+    "id": "lux",
+    "name": "Lux",
+    "role": "Mid-lane Mage",
+    "type": "magic",
+    "health": 580,
+    "armor": 19,
+    "magicResist": 30,
+    "rawDamage": 1000
+  },
+  {
+    "id": "missfortune",
+    "name": "Miss Fortune",
+    "role": "Bot-lane Marksman",
+    "type": "physical",
+    "health": 640,
+    "armor": 25,
+    "magicResist": 30,
+    "rawDamage": 1000
+  },
+  {
+    "id": "leona",
+    "name": "Leona",
+    "role": "Support Tank",
+    "type": "magic",
+    "health": 646,
+    "armor": 47,
+    "magicResist": 32,
     "rawDamage": 1000
   }
 ]

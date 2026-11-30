@@ -1,281 +1,773 @@
-
 [
-  {
-    "id": "garen",
-    "name": "Garen",
-    "range": "Close-Range (Melee)",
-    "damage": "Physical Attacker",
-    "lane": "Solo Top",
-    "description": "Fights at close range with sword attacks, deals physical damage, and holds the solo top lane.",
-    "abilities": [
-      {
-        "key": "Q",
-        "name": "Decisive Strike",
-        "summary": "Sprint briefly, then your next hit stops the enemy from using abilities.",
-        "detail": "Garen gains movement speed, and his next attack deals bonus physical damage and silences the target. Silence temporarily prevents an enemy from casting abilities.",
-        "numbers": {
-          "cooldowns": [8, 8, 8, 8, 8],
-          "cost": "No resource cost",
-          "extra": "Silence duration: 1.5 seconds."
-        }
-      },
-      {
-        "key": "W",
-        "name": "Courage",
-        "summary": "Briefly shield yourself and take less damage from enemies.",
-        "detail": "Garen gains defensive benefits, including a temporary shield and reduced incoming damage. This ability helps him survive powerful attacks.",
-        "numbers": {
-          "cooldowns": [22, 20, 17, 15, 12],
-          "cost": "No resource cost",
-          "extra": "The passive component also increases Armor and Magic Resist as Garen defeats enemies."
-        }
-      },
-      {
-        "key": "E",
-        "name": "Judgment",
-        "summary": "Spin your sword, hitting all nearby enemies several times.",
-        "detail": "Garen spins and deals repeated physical damage to nearby enemies. This ability is useful when fighting multiple enemies standing close together.",
-        "numbers": {
-          "cooldowns": [9, 8.25, 7.5, 6.75, 6],
-          "cost": "No resource cost",
-          "extra": "Repeated hits can reduce an enemy champion's Armor."
-        }
-      },
-      {
-        "key": "R",
-        "name": "Demacian Justice",
-        "summary": "Call down a sword that deals extra damage to weakened enemies.",
-        "ult": true,
-        "detail": "Garen deals true damage based on the target's missing health. True damage is not reduced by Armor or Magic Resist.",
-        "numbers": {
-          "cooldowns": [120, 100, 80],
-          "cost": "No resource cost",
-          "extra": "Base true damage by rank: 125 / 200 / 275. Additional damage: 25% / 30% / 35% of the target's missing health.",
-          "example": "Rank 1 example: If an enemy is missing 400 HP, damage = 125 + (0.25 × 400) = 225 true damage."
-        }
-      }
-    ]
-  },
-  {
-    "id": "warwick",
-    "name": "Warwick",
-    "range": "Close-Range (Melee)",
-    "damage": "Physical Attacker",
-    "lane": "Jungle",
-    "description": "A close-range jungler who hunts weakened enemies and heals while fighting.",
-    "abilities": [
-      {
-        "key": "Q",
-        "name": "Jaws of the Beast",
-        "summary": "Bite an enemy to deal damage and restore some of your health.",
-        "detail": "Warwick lunges at an enemy and bites them, dealing magic damage based partly on their health. The bite also restores Warwick's health. Holding the ability allows him to follow his target.",
-        "numbers": {
-          "cooldowns": [8, 7.5, 7, 6.5, 6],
-          "cost": "80 / 85 / 90 / 95 / 100 mana by rank",
-          "extra": "The bite's damage depends partly on the target's maximum health."
-        }
-      },
-      {
-        "key": "W",
-        "name": "Blood Hunt",
-        "summary": "Sense weakened enemies and move faster while chasing them.",
-        "detail": "Warwick gains attack speed against low-health enemies and movement speed when pursuing weakened enemy champions. He can also activate this ability to hunt an enemy champion.",
-        "numbers": {
-          "cooldowns": [80, 70, 60, 50, 40],
-          "cost": "55 mana",
-          "extra": "Blood Hunt detects enemies below 50% health, with stronger bonuses below 25%.",
-          "example": "If an enemy has 1,000 maximum HP, the 50% threshold is 500 HP and the 25% threshold is 250 HP."
-        }
-      },
-      {
-        "key": "E",
-        "name": "Primal Howl",
-        "summary": "Reduce incoming damage, then frighten nearby enemies with a howl.",
-        "detail": "Warwick temporarily reduces incoming damage. When the effect ends, or when reactivated, he howls and causes nearby enemies to flee briefly.",
-        "numbers": {
-          "cooldowns": [15, 14, 13, 12, 11],
-          "cost": "40 mana",
-          "extra": "Damage reduction lasts up to 2.5 seconds. The howl fears enemies for 1 second."
-        }
-      },
-      {
-        "key": "R",
-        "name": "Infinite Duress",
-        "summary": "Leap onto an enemy champion, hold them down, and regain health.",
-        "ult": true,
-        "detail": "Warwick leaps forward and suppresses the first enemy champion struck. He attacks repeatedly during the effect, deals magic damage, and heals himself.",
-        "numbers": {
-          "cooldowns": [110, 90, 70],
-          "cost": "100 mana",
-          "extra": "Suppression duration: 1.5 seconds."
-        }
-      }
-    ]
-  },
-  {
-    "id": "annie",
-    "name": "Annie",
-    "range": "Long-Range (Ranged)",
-    "damage": "Magic Attacker",
-    "lane": "Mid Lane",
-    "description": "A ranged spellcaster who uses fire spells to deal magic damage and stun enemies.",
-    "abilities": [
-      {
-        "key": "Q",
-        "name": "Disintegrate",
-        "summary": "Throw a fireball at an enemy, dealing magic damage.",
-        "detail": "Annie launches a targeted fireball that deals magic damage. If it defeats its target, she recovers the mana cost and part of its cooldown. This makes it useful for defeating minions.",
-        "numbers": {
-          "cooldowns": [4, 4, 4, 4, 4],
-          "cost": "60 / 65 / 70 / 75 / 80 mana by rank",
-          "extra": "Casting range: 625 units. Defeating a target refunds the mana cost and reduces the remaining cooldown."
-        }
-      },
-      {
-        "key": "W",
-        "name": "Incinerate",
-        "summary": "Release a wave of fire that damages enemies in front of you.",
-        "detail": "Annie sends flames through a cone-shaped area directly in front of her. All enemies caught inside the area take magic damage. This ability can hit multiple targets at once.",
-        "numbers": {
-          "cooldowns": [7, 7, 7, 7, 7],
-          "cost": "70 / 75 / 80 / 85 / 90 mana by rank",
-          "extra": "Casting range: 600 units."
-        }
-      },
-      {
-        "key": "E",
-        "name": "Molten Shield",
-        "summary": "Protect an ally with a shield and gain a short movement boost.",
-        "detail": "Annie places a protective shield on herself or an ally. The shield absorbs damage, grants movement speed, and punishes enemies that attack the protected target.",
-        "numbers": {
-          "cooldowns": [10, 10, 10, 10, 10],
-          "cost": "60 / 65 / 70 / 75 / 80 mana by rank",
-          "extra": "Casting range: 800 units."
-        }
-      },
-      {
-        "key": "R",
-        "name": "Summon: Tibbers",
-        "summary": "Summon a giant fiery bear that damages and attacks nearby enemies.",
-        "ult": true,
-        "detail": "Annie summons Tibbers at a selected location, dealing magic damage to nearby enemies. Tibbers remains on the battlefield and can attack enemies. Annie can command him to move or attack different targets.",
-        "numbers": {
-          "cooldowns": [130, 115, 100],
-          "cost": "100 mana",
-          "extra": "Summoning range: 600 units. In patch 26.23, Tibbers' aura deals 10 / 15 / 20 (+4% AP) magic damage per second, based on ultimate rank."
-        }
-      }
-    ]
-  },
-  {
-    "id": "ashe",
-    "name": "Ashe",
-    "range": "Long-Range (Ranged)",
-    "damage": "Physical Attacker",
-    "lane": "Bot Lane",
-    "description": "A ranged archer who attacks from a distance and slows enemies with icy arrows.",
-    "abilities": [
-      {
-        "key": "Q",
-        "name": "Ranger's Focus",
-        "summary": "Fire arrows rapidly to deal more damage with your attacks.",
-        "detail": "Ashe builds Focus by attacking enemies. Once she has enough Focus, she can activate this ability to increase her attack speed and fire powerful arrow volleys with her basic attacks.",
-        "numbers": {
-          "cooldowns": [],
-          "cost": "30 mana",
-          "extra": "Requires 4 Focus stacks. Its empowered attack effect lasts 6 seconds. Activation depends on Focus rather than a regular timed cooldown."
-        }
-      },
-      {
-        "key": "W",
-        "name": "Volley",
-        "summary": "Fire several arrows forward, damaging and slowing enemies.",
-        "detail": "Ashe shoots a spread of arrows in a cone in front of her. Enemies hit take physical damage and are slowed. This is useful for keeping enemies at a distance.",
-        "numbers": {
-          "cooldowns": [18, 15, 11, 8, 4],
-          "cost": "75 / 70 / 65 / 60 / 55 mana by rank",
-          "extra": "Range: 1,200 units. Arrows apply Ashe's slowing passive."
-        }
-      },
-      {
-        "key": "E",
-        "name": "Hawkshot",
-        "summary": "Send a scouting hawk across the map to reveal hidden areas.",
-        "detail": "Ashe sends a hawk in a chosen direction to reveal areas of the map. The hawk can help locate enemy champions and check dangerous areas before entering them.",
-        "numbers": {
-          "cooldowns": [5, 5, 5, 5, 5],
-          "cost": "No resource cost",
-          "extra": "Stores up to 2 charges. Charge recharge time by rank: 90 / 80 / 70 / 60 / 50 seconds. The 5-second cooldown is the interval between casts, not the charge recharge time.",
-          "skipHasteExample": true
-        }
-      },
-      {
-        "key": "R",
-        "name": "Enchanted Crystal Arrow",
-        "summary": "Launch a giant ice arrow that stuns the first enemy champion hit.",
-        "ult": true,
-        "detail": "Ashe fires a large magical arrow across the map. It stuns the first enemy champion hit and damages nearby enemies. The stun duration increases with the distance the arrow travels.",
-        "numbers": {
-          "cooldowns": [100, 80, 60],
-          "cost": "100 mana",
-          "extra": "Global-range ultimate. Stun duration increases with distance traveled."
-        }
-      }
-    ]
-  },
-  {
-    "id": "soraka",
-    "name": "Soraka",
-    "range": "Long-Range (Ranged)",
-    "damage": "Magic Attacker",
-    "lane": "Support",
-    "description": "A ranged support who heals allies, protects teammates, and uses celestial magic.",
-    "abilities": [
-      {
-        "key": "Q",
-        "name": "Starcall",
-        "summary": "Call down a star that damages and slows enemies.",
-        "detail": "Soraka calls a star down onto a target area, dealing magic damage and slowing enemies. Hitting an enemy champion also grants her a healing effect.",
-        "numbers": {
-          "cooldowns": [8, 7, 6, 5, 4],
-          "cost": "45 / 50 / 55 / 60 / 65 mana by rank",
-          "extra": "Casting range: 810 units."
-        }
-      },
-      {
-        "key": "W",
-        "name": "Astral Infusion",
-        "summary": "Restore an ally's health to help them survive.",
-        "detail": "Soraka sacrifices some of her own health to heal a nearby allied champion. If she has a healing effect from Starcall, she can also share that effect with her ally.",
-        "numbers": {
-          "cooldowns": [6, 5, 4, 3, 2],
-          "cost": "40 / 45 / 50 / 55 / 60 mana by rank, plus a health cost",
-          "extra": "Healing range: 550 units."
-        }
-      },
-      {
-        "key": "E",
-        "name": "Equinox",
-        "summary": "Create a magic zone that prevents enemies from casting abilities.",
-        "detail": "Soraka creates a magical area that silences enemies standing inside it. Enemies remaining in the area when it disappears are briefly rooted, preventing them from moving.",
-        "numbers": {
-          "cooldowns": [20, 19, 18, 17, 16],
-          "cost": "70 / 75 / 80 / 85 / 90 mana by rank",
-          "extra": "Casting range: 925 units. Silence prevents ability casting; rooting prevents movement."
-        }
-      },
-      {
-        "key": "R",
-        "name": "Wish",
-        "summary": "Heal all allied champions, wherever they are on the map.",
-        "ult": true,
-        "detail": "Soraka restores health to herself and every allied champion, regardless of their location. The healing is stronger for teammates with low health.",
-        "numbers": {
-          "cooldowns": [150, 135, 120],
-          "cost": "100 mana",
-          "extra": "Global range: affects all allied champions regardless of location."
-        }
-      }
-    ]
-  }
+    {
+        "id":  "garen",
+        "name":  "Garen",
+        "range":  "Close-Range (Melee)",
+        "damage":  "Physical Attacker",
+        "lane":  "Solo Top",
+        "description":  "Fights at close range with sword attacks, deals physical damage, and holds the solo top lane.",
+        "abilities":  [
+                          {
+                              "key":  "Q",
+                              "name":  "Decisive Strike",
+                              "summary":  "Sprint briefly, then your next hit stops the enemy from using abilities.",
+                              "detail":  "Garen gains movement speed, and his next attack deals bonus physical damage and silences the target. Silence temporarily prevents an enemy from casting abilities.",
+                              "numbers":  {
+                                              "cooldowns":  [
+                                                                8,
+                                                                8,
+                                                                8,
+                                                                8,
+                                                                8
+                                                            ],
+                                              "cost":  "No resource cost",
+                                              "extra":  "Silence duration: 1.5 seconds."
+                                          }
+                          },
+                          {
+                              "key":  "W",
+                              "name":  "Courage",
+                              "summary":  "Briefly shield yourself and take less damage from enemies.",
+                              "detail":  "Garen gains defensive benefits, including a temporary shield and reduced incoming damage. This ability helps him survive powerful attacks.",
+                              "numbers":  {
+                                              "cooldowns":  [
+                                                                22,
+                                                                20,
+                                                                17,
+                                                                15,
+                                                                12
+                                                            ],
+                                              "cost":  "No resource cost",
+                                              "extra":  "The passive component also increases Armor and Magic Resist as Garen defeats enemies."
+                                          }
+                          },
+                          {
+                              "key":  "E",
+                              "name":  "Judgment",
+                              "summary":  "Spin your sword, hitting all nearby enemies several times.",
+                              "detail":  "Garen spins and deals repeated physical damage to nearby enemies. This ability is useful when fighting multiple enemies standing close together.",
+                              "numbers":  {
+                                              "cooldowns":  [
+                                                                9,
+                                                                8.25,
+                                                                7.5,
+                                                                6.75,
+                                                                6
+                                                            ],
+                                              "cost":  "No resource cost",
+                                              "extra":  "Repeated hits can reduce an enemy champion\u0027s Armor."
+                                          }
+                          },
+                          {
+                              "key":  "R",
+                              "name":  "Demacian Justice",
+                              "summary":  "Call down a sword that deals extra damage to weakened enemies.",
+                              "ult":  true,
+                              "detail":  "Garen deals true damage based on the target\u0027s missing health. True damage is not reduced by Armor or Magic Resist.",
+                              "numbers":  {
+                                              "cooldowns":  [
+                                                                120,
+                                                                100,
+                                                                80
+                                                            ],
+                                              "cost":  "No resource cost",
+                                              "extra":  "Base true damage by rank: 125 / 200 / 275. Additional damage: 25% / 30% / 35% of the target\u0027s missing health.",
+                                              "example":  "Rank 1 example: If an enemy is missing 400 HP, damage = 125 + (0.25 × 400) = 225 true damage."
+                                          }
+                          }
+                      ]
+    },
+    {
+        "id":  "warwick",
+        "name":  "Warwick",
+        "range":  "Close-Range (Melee)",
+        "damage":  "Physical Attacker",
+        "lane":  "Jungle",
+        "description":  "A close-range jungler who hunts weakened enemies and heals while fighting.",
+        "abilities":  [
+                          {
+                              "key":  "Q",
+                              "name":  "Jaws of the Beast",
+                              "summary":  "Bite an enemy to deal damage and restore some of your health.",
+                              "detail":  "Warwick lunges at an enemy and bites them, dealing magic damage based partly on their health. The bite also restores Warwick\u0027s health. Holding the ability allows him to follow his target.",
+                              "numbers":  {
+                                              "cooldowns":  [
+                                                                8,
+                                                                7.5,
+                                                                7,
+                                                                6.5,
+                                                                6
+                                                            ],
+                                              "cost":  "80 / 85 / 90 / 95 / 100 mana by rank",
+                                              "extra":  "The bite\u0027s damage depends partly on the target\u0027s maximum health."
+                                          }
+                          },
+                          {
+                              "key":  "W",
+                              "name":  "Blood Hunt",
+                              "summary":  "Sense weakened enemies and move faster while chasing them.",
+                              "detail":  "Warwick gains attack speed against low-health enemies and movement speed when pursuing weakened enemy champions. He can also activate this ability to hunt an enemy champion.",
+                              "numbers":  {
+                                              "cooldowns":  [
+                                                                80,
+                                                                70,
+                                                                60,
+                                                                50,
+                                                                40
+                                                            ],
+                                              "cost":  "55 mana",
+                                              "extra":  "Blood Hunt detects enemies below 50% health, with stronger bonuses below 25%.",
+                                              "example":  "If an enemy has 1,000 maximum HP, the 50% threshold is 500 HP and the 25% threshold is 250 HP."
+                                          }
+                          },
+                          {
+                              "key":  "E",
+                              "name":  "Primal Howl",
+                              "summary":  "Reduce incoming damage, then frighten nearby enemies with a howl.",
+                              "detail":  "Warwick temporarily reduces incoming damage. When the effect ends, or when reactivated, he howls and causes nearby enemies to flee briefly.",
+                              "numbers":  {
+                                              "cooldowns":  [
+                                                                15,
+                                                                14,
+                                                                13,
+                                                                12,
+                                                                11
+                                                            ],
+                                              "cost":  "40 mana",
+                                              "extra":  "Damage reduction lasts up to 2.5 seconds. The howl fears enemies for 1 second."
+                                          }
+                          },
+                          {
+                              "key":  "R",
+                              "name":  "Infinite Duress",
+                              "summary":  "Leap onto an enemy champion, hold them down, and regain health.",
+                              "ult":  true,
+                              "detail":  "Warwick leaps forward and suppresses the first enemy champion struck. He attacks repeatedly during the effect, deals magic damage, and heals himself.",
+                              "numbers":  {
+                                              "cooldowns":  [
+                                                                110,
+                                                                90,
+                                                                70
+                                                            ],
+                                              "cost":  "100 mana",
+                                              "extra":  "Suppression duration: 1.5 seconds."
+                                          }
+                          }
+                      ]
+    },
+    {
+        "id":  "annie",
+        "name":  "Annie",
+        "range":  "Long-Range (Ranged)",
+        "damage":  "Magic Attacker",
+        "lane":  "Mid Lane",
+        "description":  "A ranged spellcaster who uses fire spells to deal magic damage and stun enemies.",
+        "abilities":  [
+                          {
+                              "key":  "Q",
+                              "name":  "Disintegrate",
+                              "summary":  "Throw a fireball at an enemy, dealing magic damage.",
+                              "detail":  "Annie launches a targeted fireball that deals magic damage. If it defeats its target, she recovers the mana cost and part of its cooldown. This makes it useful for defeating minions.",
+                              "numbers":  {
+                                              "cooldowns":  [
+                                                                4,
+                                                                4,
+                                                                4,
+                                                                4,
+                                                                4
+                                                            ],
+                                              "cost":  "60 / 65 / 70 / 75 / 80 mana by rank",
+                                              "extra":  "Casting range: 625 units. Defeating a target refunds the mana cost and reduces the remaining cooldown."
+                                          }
+                          },
+                          {
+                              "key":  "W",
+                              "name":  "Incinerate",
+                              "summary":  "Release a wave of fire that damages enemies in front of you.",
+                              "detail":  "Annie sends flames through a cone-shaped area directly in front of her. All enemies caught inside the area take magic damage. This ability can hit multiple targets at once.",
+                              "numbers":  {
+                                              "cooldowns":  [
+                                                                7,
+                                                                7,
+                                                                7,
+                                                                7,
+                                                                7
+                                                            ],
+                                              "cost":  "70 / 75 / 80 / 85 / 90 mana by rank",
+                                              "extra":  "Casting range: 600 units."
+                                          }
+                          },
+                          {
+                              "key":  "E",
+                              "name":  "Molten Shield",
+                              "summary":  "Protect an ally with a shield and gain a short movement boost.",
+                              "detail":  "Annie places a protective shield on herself or an ally. The shield absorbs damage, grants movement speed, and punishes enemies that attack the protected target.",
+                              "numbers":  {
+                                              "cooldowns":  [
+                                                                10,
+                                                                10,
+                                                                10,
+                                                                10,
+                                                                10
+                                                            ],
+                                              "cost":  "60 / 65 / 70 / 75 / 80 mana by rank",
+                                              "extra":  "Casting range: 800 units."
+                                          }
+                          },
+                          {
+                              "key":  "R",
+                              "name":  "Summon: Tibbers",
+                              "summary":  "Summon a giant fiery bear that damages and attacks nearby enemies.",
+                              "ult":  true,
+                              "detail":  "Annie summons Tibbers at a selected location, dealing magic damage to nearby enemies. Tibbers remains on the battlefield and can attack enemies. Annie can command him to move or attack different targets.",
+                              "numbers":  {
+                                              "cooldowns":  [
+                                                                130,
+                                                                115,
+                                                                100
+                                                            ],
+                                              "cost":  "100 mana",
+                                              "extra":  "Summoning range: 600 units. In patch 26.23, Tibbers\u0027 aura deals 10 / 15 / 20 (+4% AP) magic damage per second, based on ultimate rank."
+                                          }
+                          }
+                      ]
+    },
+    {
+        "id":  "ashe",
+        "name":  "Ashe",
+        "range":  "Long-Range (Ranged)",
+        "damage":  "Physical Attacker",
+        "lane":  "Bot Lane",
+        "description":  "A ranged archer who attacks from a distance and slows enemies with icy arrows.",
+        "abilities":  [
+                          {
+                              "key":  "Q",
+                              "name":  "Ranger\u0027s Focus",
+                              "summary":  "Fire arrows rapidly to deal more damage with your attacks.",
+                              "detail":  "Ashe builds Focus by attacking enemies. Once she has enough Focus, she can activate this ability to increase her attack speed and fire powerful arrow volleys with her basic attacks.",
+                              "numbers":  {
+                                              "cooldowns":  [
+
+                                                            ],
+                                              "cost":  "30 mana",
+                                              "extra":  "Requires 4 Focus stacks. Its empowered attack effect lasts 6 seconds. Activation depends on Focus rather than a regular timed cooldown."
+                                          }
+                          },
+                          {
+                              "key":  "W",
+                              "name":  "Volley",
+                              "summary":  "Fire several arrows forward, damaging and slowing enemies.",
+                              "detail":  "Ashe shoots a spread of arrows in a cone in front of her. Enemies hit take physical damage and are slowed. This is useful for keeping enemies at a distance.",
+                              "numbers":  {
+                                              "cooldowns":  [
+                                                                18,
+                                                                15,
+                                                                11,
+                                                                8,
+                                                                4
+                                                            ],
+                                              "cost":  "75 / 70 / 65 / 60 / 55 mana by rank",
+                                              "extra":  "Range: 1,200 units. Arrows apply Ashe\u0027s slowing passive."
+                                          }
+                          },
+                          {
+                              "key":  "E",
+                              "name":  "Hawkshot",
+                              "summary":  "Send a scouting hawk across the map to reveal hidden areas.",
+                              "detail":  "Ashe sends a hawk in a chosen direction to reveal areas of the map. The hawk can help locate enemy champions and check dangerous areas before entering them.",
+                              "numbers":  {
+                                              "cooldowns":  [
+                                                                5,
+                                                                5,
+                                                                5,
+                                                                5,
+                                                                5
+                                                            ],
+                                              "cost":  "No resource cost",
+                                              "extra":  "Stores up to 2 charges. Charge recharge time by rank: 90 / 80 / 70 / 60 / 50 seconds. The 5-second cooldown is the interval between casts, not the charge recharge time.",
+                                              "skipHasteExample":  true
+                                          }
+                          },
+                          {
+                              "key":  "R",
+                              "name":  "Enchanted Crystal Arrow",
+                              "summary":  "Launch a giant ice arrow that stuns the first enemy champion hit.",
+                              "ult":  true,
+                              "detail":  "Ashe fires a large magical arrow across the map. It stuns the first enemy champion hit and damages nearby enemies. The stun duration increases with the distance the arrow travels.",
+                              "numbers":  {
+                                              "cooldowns":  [
+                                                                100,
+                                                                80,
+                                                                60
+                                                            ],
+                                              "cost":  "100 mana",
+                                              "extra":  "Global-range ultimate. Stun duration increases with distance traveled."
+                                          }
+                          }
+                      ]
+    },
+    {
+        "id":  "soraka",
+        "name":  "Soraka",
+        "range":  "Long-Range (Ranged)",
+        "damage":  "Magic Attacker",
+        "lane":  "Support",
+        "description":  "A ranged support who heals allies, protects teammates, and uses celestial magic.",
+        "abilities":  [
+                          {
+                              "key":  "Q",
+                              "name":  "Starcall",
+                              "summary":  "Call down a star that damages and slows enemies.",
+                              "detail":  "Soraka calls a star down onto a target area, dealing magic damage and slowing enemies. Hitting an enemy champion also grants her a healing effect.",
+                              "numbers":  {
+                                              "cooldowns":  [
+                                                                8,
+                                                                7,
+                                                                6,
+                                                                5,
+                                                                4
+                                                            ],
+                                              "cost":  "45 / 50 / 55 / 60 / 65 mana by rank",
+                                              "extra":  "Casting range: 810 units."
+                                          }
+                          },
+                          {
+                              "key":  "W",
+                              "name":  "Astral Infusion",
+                              "summary":  "Restore an ally\u0027s health to help them survive.",
+                              "detail":  "Soraka sacrifices some of her own health to heal a nearby allied champion. If she has a healing effect from Starcall, she can also share that effect with her ally.",
+                              "numbers":  {
+                                              "cooldowns":  [
+                                                                6,
+                                                                5,
+                                                                4,
+                                                                3,
+                                                                2
+                                                            ],
+                                              "cost":  "40 / 45 / 50 / 55 / 60 mana by rank, plus a health cost",
+                                              "extra":  "Healing range: 550 units."
+                                          }
+                          },
+                          {
+                              "key":  "E",
+                              "name":  "Equinox",
+                              "summary":  "Create a magic zone that prevents enemies from casting abilities.",
+                              "detail":  "Soraka creates a magical area that silences enemies standing inside it. Enemies remaining in the area when it disappears are briefly rooted, preventing them from moving.",
+                              "numbers":  {
+                                              "cooldowns":  [
+                                                                20,
+                                                                19,
+                                                                18,
+                                                                17,
+                                                                16
+                                                            ],
+                                              "cost":  "70 / 75 / 80 / 85 / 90 mana by rank",
+                                              "extra":  "Casting range: 925 units. Silence prevents ability casting; rooting prevents movement."
+                                          }
+                          },
+                          {
+                              "key":  "R",
+                              "name":  "Wish",
+                              "summary":  "Heal all allied champions, wherever they are on the map.",
+                              "ult":  true,
+                              "detail":  "Soraka restores health to herself and every allied champion, regardless of their location. The healing is stronger for teammates with low health.",
+                              "numbers":  {
+                                              "cooldowns":  [
+                                                                150,
+                                                                135,
+                                                                120
+                                                            ],
+                                              "cost":  "100 mana",
+                                              "extra":  "Global range: affects all allied champions regardless of location."
+                                          }
+                          }
+                      ]
+    },
+    {
+        "id":  "malphite",
+        "name":  "Malphite",
+        "range":  "Close-Range (Melee)",
+        "damage":  "Magic Attacker",
+        "lane":  "Solo Top",
+        "description":  "A durable tank who slows enemies and starts fights with powerful magic abilities.",
+        "abilities":  [
+                          {
+                              "key":  "Q",
+                              "name":  "Seismic Shard",
+                              "summary":  "Throw a rock that damages and slows an enemy.",
+                              "detail":  "Malphite launches a shard at an enemy, dealing magic damage and stealing movement speed. This helps him chase enemies or escape dangerous situations.",
+                              "numbers":  {
+                                              "cooldowns":  [
+                                                                8,
+                                                                8,
+                                                                8,
+                                                                8,
+                                                                8
+                                                            ],
+                                              "cost":  "70/75/80/85/90 mana",
+                                              "extra":  "Data Dragon version: 16.23.1."
+                                          }
+                          },
+                          {
+                              "key":  "W",
+                              "name":  "Thunderclap",
+                              "summary":  "Empower your attacks to strike nearby enemies.",
+                              "detail":  "Malphite gains additional Armor through this ability\u0027s passive effect. Activating it empowers his basic attacks to deal physical damage to nearby enemies.",
+                              "numbers":  {
+                                              "cooldowns":  [
+                                                                10,
+                                                                9.5,
+                                                                9,
+                                                                8.5,
+                                                                8
+                                                            ],
+                                              "cost":  "30/35/40/45/50 mana",
+                                              "extra":  "Data Dragon version: 16.23.1."
+                                          }
+                          },
+                          {
+                              "key":  "E",
+                              "name":  "Ground Slam",
+                              "summary":  "Strike the ground to damage enemies and slow their attacks.",
+                              "detail":  "Malphite slams the ground, dealing magic damage to nearby enemies and reducing their attack speed. This is useful against champions who rely on basic attacks.",
+                              "numbers":  {
+                                              "cooldowns":  [
+                                                                7,
+                                                                7,
+                                                                7,
+                                                                7,
+                                                                7
+                                                            ],
+                                              "cost":  "50/55/60/65/70 mana",
+                                              "extra":  "Data Dragon version: 16.23.1."
+                                          }
+                          },
+                          {
+                              "key":  "R",
+                              "name":  "Unstoppable Force",
+                              "summary":  "Charge into an area and knock enemies into the air.",
+                              "ult":  true,
+                              "detail":  "Malphite rapidly charges toward a target location, dealing magic damage and knocking nearby enemies into the air. This ability is useful for starting team fights.",
+                              "numbers":  {
+                                              "cooldowns":  [
+                                                                130,
+                                                                115,
+                                                                100
+                                                            ],
+                                              "cost":  "100 mana",
+                                              "extra":  "Data Dragon version: 16.23.1."
+                                          }
+                          }
+                      ]
+    },
+    {
+        "id":  "amumu",
+        "name":  "Amumu",
+        "range":  "Close-Range (Melee)",
+        "damage":  "Magic Attacker",
+        "lane":  "Jungle",
+        "description":  "A tank who catches enemies with bandages and controls groups with magic.",
+        "abilities":  [
+                          {
+                              "key":  "Q",
+                              "name":  "Bandage Toss",
+                              "summary":  "Throw a bandage that pulls you toward an enemy and stuns them.",
+                              "detail":  "Amumu throws a bandage in a chosen direction. If it hits an enemy, he deals magic damage, stuns the target, and pulls himself toward them. The ability uses charges.",
+                              "numbers":  {
+                                              "cooldowns":  [
+                                                                3,
+                                                                3,
+                                                                3,
+                                                                3,
+                                                                3
+                                                            ],
+                                              "cost":  "50 mana",
+                                              "extra":  "Stores up to 2 charges. Recharge by rank: 16 / 15 / 14 / 13 / 12 seconds. Stun duration: 1 second.",
+                                              "skipHasteExample":  true
+                                          }
+                          },
+                          {
+                              "key":  "W",
+                              "name":  "Despair",
+                              "summary":  "Deal continuous magic damage to nearby enemies.",
+                              "detail":  "Amumu cries continuously, dealing magic damage to nearby enemies based partly on their maximum health. The ability consumes mana while active and can be turned off.",
+                              "numbers":  {
+                                              "cooldowns":  [
+                                                                1,
+                                                                1,
+                                                                1,
+                                                                1,
+                                                                1
+                                                            ],
+                                              "cost":  "8 mana per second while active",
+                                              "extra":  "Toggle ability. Deals damage every 0.5 seconds. Remaining active for 5 seconds costs 40 mana.",
+                                              "skipHasteExample":  true
+                                          }
+                          },
+                          {
+                              "key":  "E",
+                              "name":  "Tantrum",
+                              "summary":  "Damage nearby enemies and passively reduce physical damage taken.",
+                              "detail":  "Amumu passively reduces incoming physical damage. Activating this ability deals magic damage to nearby enemies. Incoming basic attacks help reduce its cooldown.",
+                              "numbers":  {
+                                              "cooldowns":  [
+                                                                9,
+                                                                8,
+                                                                7,
+                                                                6,
+                                                                5
+                                                            ],
+                                              "cost":  "35 mana",
+                                              "extra":  "Data Dragon version: 16.23.1."
+                                          }
+                          },
+                          {
+                              "key":  "R",
+                              "name":  "Curse of the Sad Mummy",
+                              "summary":  "Stun nearby enemies with a large magical burst.",
+                              "ult":  true,
+                              "detail":  "Amumu releases a large magical burst around himself, damaging and stunning enemies caught inside. This helps his team control multiple enemies during a fight.",
+                              "numbers":  {
+                                              "cooldowns":  [
+                                                                150,
+                                                                125,
+                                                                100
+                                                            ],
+                                              "cost":  "100/150/200 mana",
+                                              "extra":  "Data Dragon version: 16.23.1."
+                                          }
+                          }
+                      ]
+    },
+    {
+        "id":  "lux",
+        "name":  "Lux",
+        "range":  "Long-Range (Ranged)",
+        "damage":  "Magic Attacker",
+        "lane":  "Mid Lane",
+        "description":  "A ranged mage who controls enemies with light and protects allies.",
+        "abilities":  [
+                          {
+                              "key":  "Q",
+                              "name":  "Light Binding",
+                              "summary":  "Fire light that roots enemies in its path.",
+                              "detail":  "Lux fires a projectile that deals magic damage and roots up to two enemies. Rooted enemies cannot move, but they may still attack or cast certain abilities.",
+                              "numbers":  {
+                                              "cooldowns":  [
+                                                                10,
+                                                                10,
+                                                                10,
+                                                                10,
+                                                                10
+                                                            ],
+                                              "cost":  "50 mana",
+                                              "extra":  "Data Dragon version: 16.23.1."
+                                          }
+                          },
+                          {
+                              "key":  "W",
+                              "name":  "Prismatic Barrier",
+                              "summary":  "Throw a wand that shields allies it passes through.",
+                              "detail":  "Lux throws her wand in a chosen direction. It shields allied champions it touches, both while traveling outward and when returning to Lux.",
+                              "numbers":  {
+                                              "cooldowns":  [
+                                                                12,
+                                                                11.5,
+                                                                11,
+                                                                10.5,
+                                                                10
+                                                            ],
+                                              "cost":  "60/65/70/75/80 mana",
+                                              "extra":  "Data Dragon version: 16.23.1."
+                                          }
+                          },
+                          {
+                              "key":  "E",
+                              "name":  "Lucent Singularity",
+                              "summary":  "Create a slowing light zone that explodes for magic damage.",
+                              "detail":  "Lux creates an area of light that slows enemies standing inside it. She can reactivate the ability to detonate the area and deal magic damage.",
+                              "numbers":  {
+                                              "cooldowns":  [
+                                                                10,
+                                                                9.5,
+                                                                9,
+                                                                8.5,
+                                                                8
+                                                            ],
+                                              "cost":  "70/80/90/100/110 mana",
+                                              "extra":  "Data Dragon version: 16.23.1."
+                                          }
+                          },
+                          {
+                              "key":  "R",
+                              "name":  "Final Spark",
+                              "summary":  "Fire a long beam of light that damages enemies.",
+                              "ult":  true,
+                              "detail":  "Lux fires a powerful beam of light in a chosen direction, dealing magic damage to enemies caught along its path. Its long range allows her to attack from a distance.",
+                              "numbers":  {
+                                              "cooldowns":  [
+                                                                60,
+                                                                50,
+                                                                40
+                                                            ],
+                                              "cost":  "100 mana",
+                                              "extra":  "Data Dragon version: 16.23.1."
+                                          }
+                          }
+                      ]
+    },
+    {
+        "id":  "missfortune",
+        "name":  "Miss Fortune",
+        "range":  "Long-Range (Ranged)",
+        "damage":  "Physical Attacker",
+        "lane":  "Bot Lane",
+        "description":  "A ranged marksman who fires bouncing shots and wide volleys of bullets.",
+        "abilities":  [
+                          {
+                              "key":  "Q",
+                              "name":  "Double Up",
+                              "summary":  "Shoot an enemy and bounce the bullet to another target.",
+                              "detail":  "Miss Fortune fires a shot that deals physical damage to an enemy before bouncing toward another target behind them. Positioning helps her hit enemies with the second shot.",
+                              "numbers":  {
+                                              "cooldowns":  [
+                                                                7,
+                                                                6,
+                                                                5,
+                                                                4,
+                                                                3
+                                                            ],
+                                              "cost":  "40 mana",
+                                              "extra":  "Data Dragon version: 16.23.1."
+                                          }
+                          },
+                          {
+                              "key":  "W",
+                              "name":  "Strut",
+                              "summary":  "Gain movement speed and activate a burst of attack speed.",
+                              "detail":  "Miss Fortune gains movement speed when she avoids taking damage. Activating this ability grants increased attack speed, allowing her to fire basic attacks more rapidly.",
+                              "numbers":  {
+                                              "cooldowns":  [
+                                                                12,
+                                                                12,
+                                                                12,
+                                                                12,
+                                                                12
+                                                            ],
+                                              "cost":  "45 mana",
+                                              "extra":  "Data Dragon version: 16.23.1."
+                                          }
+                          },
+                          {
+                              "key":  "E",
+                              "name":  "Make It Rain",
+                              "summary":  "Rain bullets over an area, slowing and damaging enemies.",
+                              "detail":  "Miss Fortune rains bullets onto a selected area, dealing repeated magic damage and slowing enemies. Although she primarily deals physical damage, this ability deals magic damage.",
+                              "numbers":  {
+                                              "cooldowns":  [
+                                                                18,
+                                                                17,
+                                                                16,
+                                                                15,
+                                                                14
+                                                            ],
+                                              "cost":  "80 mana",
+                                              "extra":  "Data Dragon version: 16.23.1."
+                                          }
+                          },
+                          {
+                              "key":  "R",
+                              "name":  "Bullet Time",
+                              "summary":  "Fire waves of bullets in a wide cone.",
+                              "ult":  true,
+                              "detail":  "Miss Fortune channels a barrage of bullets in front of herself, dealing repeated physical damage to enemies caught inside the cone. Positioning is important because she must channel the attack.",
+                              "numbers":  {
+                                              "cooldowns":  [
+                                                                120,
+                                                                110,
+                                                                100
+                                                            ],
+                                              "cost":  "100 mana",
+                                              "extra":  "Data Dragon version: 16.23.1."
+                                          }
+                          }
+                      ]
+    },
+    {
+        "id":  "leona",
+        "name":  "Leona",
+        "range":  "Close-Range (Melee)",
+        "damage":  "Magic Attacker",
+        "lane":  "Support",
+        "description":  "A melee support tank who protects allies by stunning and controlling enemies.",
+        "abilities":  [
+                          {
+                              "key":  "Q",
+                              "name":  "Shield of Daybreak",
+                              "summary":  "Empower your next attack to stun an enemy.",
+                              "detail":  "Leona empowers her next basic attack to deal additional magic damage and stun the target. A stunned enemy temporarily cannot move, attack, or cast abilities.",
+                              "numbers":  {
+                                              "cooldowns":  [
+                                                                5,
+                                                                5,
+                                                                5,
+                                                                5,
+                                                                5
+                                                            ],
+                                              "cost":  "30/35/40/45/50 mana",
+                                              "extra":  "Data Dragon version: 16.23.1."
+                                          }
+                          },
+                          {
+                              "key":  "W",
+                              "name":  "Eclipse",
+                              "summary":  "Gain defenses, then damage nearby enemies with a burst.",
+                              "detail":  "Leona temporarily gains Armor, Magic Resist, and additional defensive benefits. After a short delay, she releases a burst of magic damage around herself.",
+                              "numbers":  {
+                                              "cooldowns":  [
+                                                                14,
+                                                                13,
+                                                                12,
+                                                                11,
+                                                                10
+                                                            ],
+                                              "cost":  "60 mana",
+                                              "extra":  "Data Dragon version: 16.23.1."
+                                          }
+                          },
+                          {
+                              "key":  "E",
+                              "name":  "Zenith Blade",
+                              "summary":  "Strike enemies with sunlight and dash to an enemy champion.",
+                              "detail":  "Leona projects a blade of sunlight that deals magic damage. If it hits enemy champions, she briefly roots the last champion struck and dashes toward them.",
+                              "numbers":  {
+                                              "cooldowns":  [
+                                                                12,
+                                                                10.5,
+                                                                9,
+                                                                7.5,
+                                                                6
+                                                            ],
+                                              "cost":  "40/45/50/55/60 mana",
+                                              "extra":  "Data Dragon version: 16.23.1."
+                                          }
+                          },
+                          {
+                              "key":  "R",
+                              "name":  "Solar Flare",
+                              "summary":  "Call down sunlight that stuns or slows enemies.",
+                              "ult":  true,
+                              "detail":  "Leona calls down a beam of sunlight at a target location, dealing magic damage. Enemies in the center are stunned, while enemies in the surrounding area are slowed.",
+                              "numbers":  {
+                                              "cooldowns":  [
+                                                                90,
+                                                                75,
+                                                                60
+                                                            ],
+                                              "cost":  "100 mana",
+                                              "extra":  "Data Dragon version: 16.23.1."
+                                          }
+                          }
+                      ]
+    }
 ]

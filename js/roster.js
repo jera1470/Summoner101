@@ -1,4 +1,3 @@
-
 const options = [
     {
         key: "range",
@@ -43,12 +42,42 @@ export function initRoster(
 
     let chosenId = null;
 
-    filterRoot.innerHTML = "";
+    filterRoot.replaceChildren();
+
+    const filterStatus = document.createElement("div");
+    filterStatus.className = "filter-status";
+
+    const matchCount = document.createElement("span");
+    matchCount.className = "match-count";
+    matchCount.setAttribute("role", "status");
+    matchCount.setAttribute("aria-live", "polite");
+
+    const clearButton = document.createElement("button");
+    clearButton.type = "button";
+    clearButton.className = "secondary-button clear-filters";
+    clearButton.textContent = "Clear Filters";
+
+    const emptyMessage = document.createElement("p");
+    emptyMessage.className = "filter-empty-message";
+    emptyMessage.textContent =
+        "No champions match these filters. Try clearing a filter to see more options.";
+    emptyMessage.hidden = true;
+
+    filterStatus.append(matchCount, clearButton);
+
+    filterRoot.after(filterStatus, emptyMessage);
 
     function matching(champion) {
         return Object.entries(filters).every(([field, selection]) => {
             return !selection || champion[field] === selection;
         });
+    }
+
+    function attribute(text, className = "") {
+        const label = document.createElement("span");
+        label.className = `champion-tag ${className}`.trim();
+        label.textContent = text;
+        return label;
     }
 
     function draw() {
@@ -64,12 +93,21 @@ export function initRoster(
             button.setAttribute("aria-pressed", String(active));
         }
 
-        cardRoot.innerHTML = "";
+        const matchTotal = champions.filter(matching).length;
+        const hasFilters = Object.values(filters).some(Boolean);
+
+        matchCount.textContent =
+            `${matchTotal} of ${champions.length} champions match`;
+
+        clearButton.disabled = !hasFilters;
+        emptyMessage.hidden = matchTotal !== 0;
+
+        cardRoot.replaceChildren();
 
         for (const champion of champions) {
             const card = document.createElement("article");
-
             card.className = "champion-card";
+
             const matches = matching(champion);
 
             if (!matches) {
@@ -88,19 +126,48 @@ export function initRoster(
             const name = document.createElement("h3");
             name.textContent = champion.name;
 
+            const attributes = document.createElement("div");
+            attributes.className = "champion-attributes";
+
+            const range = champion.range === "Close-Range (Melee)"
+                ? "Melee"
+                : "Ranged";
+
+            const damage = champion.damage === "Physical Attacker"
+                ? "Physical"
+                : "Magic";
+
+            attributes.append(
+                attribute(champion.lane, "lane-tag"),
+                attribute(range, "range-tag"),
+                attribute(
+                    damage,
+                    damage === "Physical"
+                        ? "physical-tag"
+                        : "magic-tag"
+                )
+            );
+
             const description = document.createElement("p");
             description.textContent = champion.description;
 
             const select = document.createElement("button");
             select.type = "button";
-            select.textContent = "View Champion";
+
+            select.textContent = !matches
+                ? "Does Not Match"
+                : chosenId === champion.id
+                    ? "View Selected Champion"
+                    : "View Champion";
 
             select.disabled = !matches;
+
             select.setAttribute(
                 "aria-label",
-                `View ${champion.name}'s abilities`
+                matches
+                    ? `View ${champion.name}'s abilities`
+                    : `${champion.name} does not match the current filters`
             );
-
 
             select.addEventListener("click", () => {
                 chosenId = champion.id;
@@ -108,10 +175,27 @@ export function initRoster(
                 selectChampion(champion);
             });
 
-            card.append(portrait, name, description, select);
+            card.append(
+                portrait,
+                name,
+                attributes,
+                description,
+                select
+            );
+
             cardRoot.append(card);
         }
     }
+
+    clearButton.addEventListener("click", () => {
+        for (const key of Object.keys(filters)) {
+            filters[key] = null;
+        }
+
+        draw();
+
+        filterRoot.querySelector("button")?.focus();
+    });
 
     for (const group of options) {
         const box = document.createElement("div");

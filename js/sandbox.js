@@ -1,5 +1,5 @@
-
 const START_GOLD = 750;
+
 const REFERENCE = {
     health: 690,
     armor: 38,
@@ -20,6 +20,14 @@ export function initSandbox(root, items, scenarios) {
     let enemyIndex = 0;
     let pendingItem = null;
     let notice = "";
+
+    const announcement = document.createElement("div");
+    announcement.className = "sr-only";
+    announcement.setAttribute("role", "status");
+    announcement.setAttribute("aria-live", "polite");
+    announcement.setAttribute("aria-atomic", "true");
+
+    root.after(announcement);
 
     function setChampion(champion) {
         currentChampion = champion;
@@ -69,6 +77,24 @@ export function initSandbox(root, items, scenarios) {
 
         const remaining = Math.max(0, health - damage);
 
+        const baselineDamage = Math.round(
+            normalizedRaw * 100 / (100 + base[resistanceKey])
+        );
+
+        const baselineRemaining = Math.max(
+            0,
+            base.health - baselineDamage
+        );
+
+        const damagePrevented = Math.max(
+            0,
+            baselineDamage - damage
+        );
+
+        const reductionPercent = baselineDamage > 0
+            ? Math.round(damagePrevented / baselineDamage * 100)
+            : 0;
+
         const countered = equipped.some(
             item => item[resistanceKey] > 0
         );
@@ -89,6 +115,10 @@ export function initSandbox(root, items, scenarios) {
             normalizedRaw,
             damage,
             remaining,
+            baselineDamage,
+            baselineRemaining,
+            damagePrevented,
+            reductionPercent,
             countered,
             boostedHealth,
             resistanceKey
@@ -107,6 +137,14 @@ export function initSandbox(root, items, scenarios) {
         }
 
         return node;
+    }
+
+    function itemImage(item) {
+        const image = el("img", "item-icon");
+        image.src = `assets/items/${item.id}.png`;
+        image.alt = "";
+        image.draggable = false;
+        return image;
     }
 
     function section(name) {
@@ -162,6 +200,49 @@ export function initSandbox(root, items, scenarios) {
         render();
     }
 
+    function damageRow(label, damage, health, remaining, scale) {
+        const row = el("div", "damage-row");
+        const heading = el("div", "damage-row-heading");
+
+        heading.append(
+            el("span", "", label),
+            el("strong", "", `${damage} damage`)
+        );
+
+        const track = el("div", "threat-track");
+
+        const fill = el(
+            "div",
+            "threat-fill" + (remaining > 0 ? " safe" : "")
+        );
+
+        fill.style.width = `${damage / scale * 100}%`;
+
+        const marker = el("div", "health-marker");
+        marker.style.left = `${health / scale * 100}%`;
+        marker.title = `${health} HP`;
+
+        track.setAttribute("role", "img");
+
+        track.setAttribute(
+            "aria-label",
+            `${label}: ${damage} incoming damage against ${health} HP. ` +
+            (remaining > 0
+                ? `Survives with ${remaining} HP.`
+                : "Defeated.")
+        );
+
+        track.append(fill, marker);
+
+        row.append(
+            heading,
+            track,
+            el("small", "muted", `${health} HP threshold`)
+        );
+
+        return row;
+    }
+
     function render() {
         if (!currentChampion) {
             root.textContent = "Choose a champion to begin.";
@@ -192,6 +273,15 @@ export function initSandbox(root, items, scenarios) {
                 `using defensive items.`;
         }
 
+        const activeElement = document.activeElement;
+
+        const focusKey = root.contains(activeElement)
+            ? activeElement.dataset.focusKey
+            : null;
+
+        const detailsWereOpen =
+            root.querySelector(".calculation-details")?.open || false;
+
         root.replaceChildren();
 
         const bar = el("div", "sandbox-topbar");
@@ -213,6 +303,7 @@ export function initSandbox(root, items, scenarios) {
 
         const reset = el("button", "", "Reset Scenario");
         reset.type = "button";
+        reset.dataset.focusKey = "reset";
 
         reset.addEventListener("click", () => {
             inventory = [null, null, null];
@@ -245,6 +336,7 @@ export function initSandbox(root, items, scenarios) {
         );
 
         term.type = "button";
+        term.dataset.focusKey = "damage-term";
         term.setAttribute("aria-expanded", "false");
 
         const tooltip = el(
@@ -256,6 +348,9 @@ export function initSandbox(root, items, scenarios) {
         );
 
         tooltip.hidden = true;
+        tooltip.id = "damage-type-tooltip";
+
+        term.setAttribute("aria-controls", tooltip.id);
 
         term.addEventListener("click", () => {
             tooltip.hidden = !tooltip.hidden;
@@ -280,6 +375,7 @@ export function initSandbox(root, items, scenarios) {
 
         const picker = el("select", "enemy-select");
         picker.id = "enemy-picker";
+        picker.dataset.focusKey = "enemy-picker";
 
         for (const scenario of scenarios) {
             const option = el("option", "", scenario.name);
@@ -301,6 +397,7 @@ export function initSandbox(root, items, scenarios) {
 
         const switchButton = el("button", "", "Switch Enemy");
         switchButton.type = "button";
+        switchButton.dataset.focusKey = "switch-enemy";
 
         switchButton.addEventListener("click", () => {
             selectEnemy((enemyIndex + 1) % scenarios.length);
@@ -319,26 +416,78 @@ export function initSandbox(root, items, scenarios) {
             )
         );
 
-        const track = el("div", "threat-track");
+        const comparison = el("div", "damage-comparison");
 
-        const gauge = el(
-            "div",
-            "threat-fill" + (r.remaining > 0 ? " safe" : "")
+        const maxBonusHealth = items.reduce(
+            (sum, item) => sum + Math.max(0, item.health),
+            0
         );
 
-        gauge.style.width =
-            `${Math.min(100, r.damage / r.health * 100)}%`;
+        const scale = Math.max(
+            1,
+            r.baselineDamage,
+            r.base.health + maxBonusHealth
+        ) * 1.08;
 
-        track.append(gauge);
+        comparison.append(
+            damageRow(
+                "Without equipment",
+                r.baselineDamage,
+                r.base.health,
+                r.baselineRemaining,
+                scale
+            ),
+            damageRow(
+                "With current equipment",
+                r.damage,
+                r.health,
+                r.remaining,
+                scale
+            )
+        );
+
+        const comparisonSummary = el(
+            "div",
+            "comparison-summary"
+        );
+
+        const damageSaved = el(
+            "strong",
+            r.damagePrevented > 0 ? "outcome-safe" : "muted",
+            `${r.damagePrevented} damage prevented ` +
+            `(${r.reductionPercent}%)`
+        );
+
+        comparisonSummary.append(damageSaved);
+
+        if (r.health > r.base.health) {
+            comparisonSummary.append(
+                el(
+                    "span",
+                    "outcome-health",
+                    `+${r.health - r.base.health} bonus HP`
+                )
+            );
+        }
+
+        comparisonSummary.append(
+            el(
+                "small",
+                "health-legend",
+                "Gold marker = health threshold"
+            )
+        );
+
+        comparison.append(comparisonSummary);
 
         threat.append(
-            track,
+            comparison,
             el(
                 "strong",
                 "threat-status",
                 r.remaining > 0
                     ? `${playerName} survives with ${r.remaining} HP`
-                    : `${playerName} would be defeated (${r.remaining} HP)`
+                    : `${playerName} would be defeated (0 HP)`
             )
         );
 
@@ -370,8 +519,38 @@ export function initSandbox(root, items, scenarios) {
 
             slot.type = "button";
             slot.dataset.slot = String(index);
+            slot.dataset.focusKey = `slot-${index}`;
 
             if (item) {
+                const effectiveness = item[r.resistanceKey] > 0
+                    ? "Reduces damage"
+                    : item.health > 0
+                        ? "Adds health"
+                        : "Wrong damage type";
+
+                slot.replaceChildren(
+                    itemImage(item),
+                    el("strong", "", item.name),
+                    el("span", "", item.description),
+                    el("small", "effectiveness-label", effectiveness),
+                    el(
+                        "small",
+                        "",
+                        pendingItem
+                            ? "Click to replace"
+                            : "Click to remove"
+                    )
+                );
+
+                slot.setAttribute(
+                    "aria-label",
+                    `Slot ${index + 1}: ${item.name}. ` +
+                    `${item.description}. ${effectiveness}. ` +
+                    (pendingItem
+                        ? `Activate to equip ${itemById[pendingItem].name}.`
+                        : "Activate to remove.")
+                );
+
                 slot.draggable = true;
                 slot.classList.add("filled");
 
@@ -387,6 +566,14 @@ export function initSandbox(root, items, scenarios) {
                     event.dataTransfer.setData("text/plain", id);
                     event.dataTransfer.effectAllowed = "move";
                 });
+            } else {
+                slot.setAttribute(
+                    "aria-label",
+                    `Slot ${index + 1}: Empty. ` +
+                    (pendingItem
+                        ? `Activate to equip ${itemById[pendingItem].name}.`
+                        : "Select an item or drop an item here.")
+                );
             }
 
             slot.addEventListener("click", () => {
@@ -415,6 +602,18 @@ export function initSandbox(root, items, scenarios) {
 
         slots.append(grid);
 
+        const inventoryFeedback = el(
+            "p",
+            "inventory-feedback",
+            notice || "Select or drag an item to equip it."
+        );
+
+        if (notice.startsWith("Not enough gold")) {
+            inventoryFeedback.classList.add("caution");
+        }
+
+        slots.append(inventoryFeedback);
+
         slots.append(
             el(
                 "p",
@@ -424,7 +623,6 @@ export function initSandbox(root, items, scenarios) {
                 "Red = does not reduce this damage type."
             )
         );
-
 
         slots.append(
             el(
@@ -451,6 +649,7 @@ export function initSandbox(root, items, scenarios) {
             );
 
             card.type = "button";
+            card.dataset.focusKey = `item-${item.id}`;
             card.draggable = !equipped;
 
             card.setAttribute(
@@ -459,6 +658,7 @@ export function initSandbox(root, items, scenarios) {
             );
 
             card.append(
+                itemImage(item),
                 el("strong", "", item.name),
                 el("span", "", `${item.description} · ${item.cost} Gold`),
                 el(
@@ -472,6 +672,8 @@ export function initSandbox(root, items, scenarios) {
 
             card.addEventListener("click", () => {
                 if (equipped) {
+                    pendingItem = null;
+
                     notice =
                         `Already equipped: ${item.name}. ` +
                         "Click its slot to remove it.";
@@ -531,13 +733,7 @@ export function initSandbox(root, items, scenarios) {
             ? `${playerName} survives with ${r.remaining} HP.`
             : `${playerName} does not survive (${r.remaining} HP).`;
 
-        if (notice) {
-            message.textContent = notice;
-
-            if (notice.startsWith("Not enough gold")) {
-                message.classList.add("caution");
-            }
-        } else if (r.equipped.length === 0) {
+        if (r.equipped.length === 0) {
             message.textContent =
                 `${r.enemy.name} deals ${r.enemy.type} practice damage. ` +
                 `Equip defensive items to see whether ${playerName} survives.`;
@@ -559,7 +755,13 @@ export function initSandbox(root, items, scenarios) {
                 );
             }
 
-            if (!r.countered && !r.boostedHealth) {
+            const ineffective = r.equipped.some(
+                item =>
+                    item[r.resistanceKey] <= 0 &&
+                    item.health <= 0
+            );
+
+            if (ineffective) {
                 phrases.push(
                     r.enemy.type === "magic"
                         ? "Armor does not reduce this magic damage."
@@ -570,24 +772,28 @@ export function initSandbox(root, items, scenarios) {
             message.textContent =
                 `${phrases.join(" ")} ${outcome}`;
 
-            if (r.countered) {
+            if (r.remaining > 0) {
                 message.classList.add("success");
-            } else if (r.boostedHealth) {
+            } else {
                 message.classList.add("caution");
             }
         }
-
-        message.setAttribute("role", "status");
-        message.setAttribute("aria-live", "polite");
 
         feedback.append(message);
         root.append(feedback);
 
         const details = el("details", "calculation-details");
+        details.open = detailsWereOpen;
 
-        details.append(
-            el("summary", "", "How is damage calculated?")
+        const summary = el(
+            "summary",
+            "",
+            "How is damage calculated?"
         );
+
+        summary.dataset.focusKey = "calculation-details";
+
+        details.append(summary);
 
         details.append(
             el(
@@ -607,12 +813,23 @@ export function initSandbox(root, items, scenarios) {
             el(
                 "p",
                 "muted study-note",
-                "Practice-only attack: each opponent uses a 1,000 " +
-                "raw-damage benchmark against Garen, scaled to the " +
-                "selected champion's starting health and defenses. " +
-                "This does not represent live-patch ability damage."
+                "Damage values are simplified for learning purposes " +
+                "and do not represent actual in-game ability damage."
             )
         );
+
+        if (focusKey) {
+            const nextFocus = Array.from(
+                root.querySelectorAll("[data-focus-key]")
+            ).find(node => node.dataset.focusKey === focusKey);
+
+            nextFocus?.focus({ preventScroll: true });
+        }
+
+        announcement.textContent = notice
+            ? `${notice} ${outcome}`
+            : `${r.enemy.name}. ${r.gold} gold remaining. ` +
+              `${r.damagePrevented} damage prevented. ${outcome}`;
     }
 
     render();

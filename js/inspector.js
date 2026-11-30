@@ -1,4 +1,3 @@
-
 const ULT_DEFINITION =
     "Ult means Ultimate: a champion's powerful ability, usually with a longer cooldown.";
 
@@ -19,11 +18,12 @@ export function initInspector(root, goToSandbox, goToRoster) {
         note.className = "muted";
         note.textContent =
             "Select an ability's detailed math to explore cooldowns, " +
-            "resource costs, and numerical examples. Values may change " +
-            "with game patches.";
+            "resource costs, and numerical examples.";
 
         const grid = document.createElement("div");
         grid.className = "ability-grid";
+
+        const versions = new Set();
 
         for (const ability of champion.abilities) {
             const card = document.createElement("article");
@@ -44,8 +44,11 @@ export function initInspector(root, goToSandbox, goToRoster) {
 
                 const tooltip = document.createElement("span");
                 tooltip.className = "inline-tooltip";
+                tooltip.id = `ult-tooltip-${champion.id}`;
                 tooltip.textContent = ULT_DEFINITION;
                 tooltip.hidden = true;
+
+                term.setAttribute("aria-controls", tooltip.id);
 
                 term.addEventListener("click", () => {
                     tooltip.hidden = !tooltip.hidden;
@@ -78,10 +81,15 @@ export function initInspector(root, goToSandbox, goToRoster) {
                 const cooldown = document.createElement("p");
 
                 if (numbers.cooldowns.length > 0) {
-                    cooldown.textContent =
-                        "Cooldown by ability rank: " +
-                        numbers.cooldowns.join(" / ") +
-                        " seconds.";
+                    const sameCooldown = numbers.cooldowns.every(
+                        value => value === numbers.cooldowns[0]
+                    );
+
+                    cooldown.textContent = sameCooldown
+                        ? `Cooldown: ${numbers.cooldowns[0]} seconds at all ranks.`
+                        : "Cooldown by ability rank: " +
+                          numbers.cooldowns.join(" / ") +
+                          " seconds.";
                 } else {
                     cooldown.textContent =
                         "Cooldown: No regular timed cooldown. " +
@@ -95,9 +103,26 @@ export function initInspector(root, goToSandbox, goToRoster) {
                 details.append(cost);
 
                 if (numbers.extra) {
-                    const extra = document.createElement("p");
-                    extra.textContent = numbers.extra;
-                    details.append(extra);
+                    const versionMatch = numbers.extra.match(
+                        /Data Dragon version:\s*([\d.]+)\.?/
+                    );
+
+                    if (versionMatch) {
+                        versions.add(
+                            versionMatch[1].replace(/\.$/, "")
+                        );
+                    }
+
+                    const extraText = numbers.extra.replace(
+                        /Data Dragon version:\s*[\d.]+\.?/g,
+                        ""
+                    ).trim();
+
+                    if (extraText) {
+                        const extra = document.createElement("p");
+                        extra.textContent = extraText;
+                        details.append(extra);
+                    }
                 }
 
                 if (numbers.example) {
@@ -120,10 +145,9 @@ export function initInspector(root, goToSandbox, goToRoster) {
                     const math = document.createElement("p");
 
                     math.textContent =
-                        "Ability Haste example (rank 1): " +
+                        "Rank 1 cooldown with 50 Ability Haste: " +
                         `${original} × 100 / (100 + ${haste}) = ` +
-                        `${adjusted} seconds. ` +
-                        "This example assumes 50 Ability Haste.";
+                        `${adjusted} seconds.`;
 
                     details.append(math);
                 }
@@ -178,6 +202,15 @@ export function initInspector(root, goToSandbox, goToRoster) {
         }
 
         root.append(heading, note, grid);
+
+        const sourceNote = document.createElement("p");
+        sourceNote.className = "muted study-note";
+
+        sourceNote.textContent = versions.size > 0
+            ? `Cooldown and resource data: Riot Games Data Dragon ${[...versions].join(", ")}. Values may change with game patches.`
+            : "Ability statistics may change with game patches.";
+
+        root.append(sourceNote);
 
         const navigation = document.createElement("div");
         navigation.className = "page-navigation";

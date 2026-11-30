@@ -1,4 +1,3 @@
-
 import { initRoster } from "./roster.js";
 import { initInspector } from "./inspector.js";
 import { initSandbox } from "./sandbox.js";
@@ -11,33 +10,54 @@ const rosterPage = document.getElementById("roster-page");
 const abilitiesPage = document.getElementById("abilities-page");
 const sandboxPage = document.getElementById("sandbox-page");
 
+const pages = {
+    roster: rosterPage,
+    abilities: abilitiesPage,
+    sandbox: sandboxPage
+};
+
+const buttons = {
+    roster: rosterButton,
+    abilities: abilitiesButton,
+    sandbox: sandboxButton
+};
+
 let selectedChampion = null;
 
-// NAVIGATION
+for (const [name, button] of Object.entries(buttons)) {
+    button.setAttribute("aria-controls", pages[name].id);
+}
 
-function showPage(page) {
+function showPage(page, moveFocus = true) {
+    if (!pages[page]) {
+        return;
+    }
+
     if (page !== "roster" && !selectedChampion) {
         return;
     }
 
-    rosterPage.hidden = page !== "roster";
-    abilitiesPage.hidden = page !== "abilities";
-    sandboxPage.hidden = page !== "sandbox";
+    for (const [name, section] of Object.entries(pages)) {
+        const active = name === page;
 
-    rosterButton.classList.toggle(
-        "active",
-        page === "roster"
-    );
+        section.hidden = !active;
+        buttons[name].classList.toggle("active", active);
 
-    abilitiesButton.classList.toggle(
-        "active",
-        page === "abilities"
-    );
+        if (active) {
+            buttons[name].setAttribute("aria-current", "page");
+        } else {
+            buttons[name].removeAttribute("aria-current");
+        }
+    }
 
-    sandboxButton.classList.toggle(
-        "active",
-        page === "sandbox"
-    );
+    if (moveFocus) {
+        const heading = pages[page].querySelector("h2");
+
+        if (heading) {
+            heading.tabIndex = -1;
+            heading.focus({ preventScroll: true });
+        }
+    }
 
     window.scrollTo(0, 0);
 }
@@ -48,8 +68,6 @@ function updateNavigation() {
     abilitiesButton.disabled = !hasChampion;
     sandboxButton.disabled = !hasChampion;
 }
-
-// HEADER BUTTONS
 
 rosterButton.addEventListener("click", () => {
     showPage("roster");
@@ -63,8 +81,6 @@ sandboxButton.addEventListener("click", () => {
     showPage("sandbox");
 });
 
-// SANDBOX NAVIGATION
-
 document.getElementById("sandbox-back")
     .addEventListener("click", () => {
         showPage("abilities");
@@ -75,8 +91,6 @@ document.getElementById("sandbox-roster")
         showPage("roster");
     });
 
-// CHAMPION SELECTION
-
 function selectChampion(champion, openInspector, updateSandbox) {
     selectedChampion = champion;
 
@@ -84,12 +98,8 @@ function selectChampion(champion, openInspector, updateSandbox) {
     updateSandbox(champion);
 
     updateNavigation();
-
-    // Automatically move to screen 2.
     showPage("abilities");
 }
-
-// JSON LOADING
 
 async function loadJSON(path) {
     const response = await fetch(path);
@@ -100,8 +110,6 @@ async function loadJSON(path) {
 
     return response.json();
 }
-
-// INITIALIZATION
 
 async function start() {
     try {
@@ -114,11 +122,7 @@ async function start() {
 
         const openInspector = initInspector(
             document.getElementById("ability-inspector"),
-
-            // Move forward to Sandbox.
             () => showPage("sandbox"),
-
-            // Move backward to Champion Picker.
             () => showPage("roster")
         );
 
@@ -132,19 +136,20 @@ async function start() {
             document.querySelector(".filter-grid"),
             document.querySelector(".champion-grid"),
             champions,
-            (champion) => {
+            champion => {
                 selectChampion(champion, openInspector, updateSandbox);
             }
         );
 
         updateNavigation();
-        showPage("roster");
+        showPage("roster", false);
 
     } catch (error) {
         console.error(error);
 
         const banner = document.createElement("p");
         banner.className = "error-banner";
+        banner.setAttribute("role", "alert");
 
         banner.textContent =
             "Unable to load project data. " +
