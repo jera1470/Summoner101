@@ -1,6 +1,8 @@
 import { initRoster } from "./roster.js";
 import { initInspector } from "./inspector.js";
 import { initSandbox } from "./sandbox.js";
+import { initOffensive } from "./offensive.js";
+import { initProgression } from "./progression.js";
 
 const rosterButton = document.getElementById("roster-btn");
 const abilitiesButton = document.getElementById("abilities-btn");
@@ -22,10 +24,50 @@ const buttons = {
     sandbox: sandboxButton
 };
 
+const modePages = {
+    defensive: document.getElementById("defensive-mode"),
+    offensive: document.getElementById("offensive-mode"),
+    progression: document.getElementById("progression-mode")
+};
+
+const modeButtons = {
+    defensive: document.getElementById("defensive-mode-btn"),
+    offensive: document.getElementById("offensive-mode-btn"),
+    progression: document.getElementById("progression-mode-btn")
+};
+
 let selectedChampion = null;
 
 for (const [name, button] of Object.entries(buttons)) {
     button.setAttribute("aria-controls", pages[name].id);
+}
+
+function showMode(mode) {
+    if (!modePages[mode]) {
+        return;
+    }
+
+    for (const [name, panel] of Object.entries(modePages)) {
+        const active = name === mode;
+
+        panel.hidden = !active;
+
+        modeButtons[name].classList.toggle(
+            "active",
+            active
+        );
+
+        modeButtons[name].setAttribute(
+            "aria-pressed",
+            String(active)
+        );
+    }
+}
+
+for (const [name, button] of Object.entries(modeButtons)) {
+    button.addEventListener("click", () => {
+        showMode(name);
+    });
 }
 
 function showPage(page, moveFocus = true) {
@@ -44,7 +86,10 @@ function showPage(page, moveFocus = true) {
         buttons[name].classList.toggle("active", active);
 
         if (active) {
-            buttons[name].setAttribute("aria-current", "page");
+            buttons[name].setAttribute(
+                "aria-current",
+                "page"
+            );
         } else {
             buttons[name].removeAttribute("aria-current");
         }
@@ -91,12 +136,19 @@ document.getElementById("sandbox-roster")
         showPage("roster");
     });
 
-function selectChampion(champion, openInspector, updateSandbox) {
+function selectChampion(
+    champion,
+    openInspector,
+    updateSandbox,
+    updateOffensive
+) {
     selectedChampion = champion;
 
     openInspector(champion);
     updateSandbox(champion);
+    updateOffensive(champion);
 
+    showMode("defensive");
     updateNavigation();
     showPage("abilities");
 }
@@ -113,12 +165,19 @@ async function loadJSON(path) {
 
 async function start() {
     try {
-        const [champions, items, scenarios] =
-            await Promise.all([
-                loadJSON("data/champions.json"),
-                loadJSON("data/items.json"),
-                loadJSON("data/scenarios.json")
-            ]);
+        const [
+            champions,
+            items,
+            scenarios,
+            offensiveItems,
+            recipes
+        ] = await Promise.all([
+            loadJSON("data/champions.json"),
+            loadJSON("data/items.json"),
+            loadJSON("data/scenarios.json"),
+            loadJSON("data/offensive-items.json"),
+            loadJSON("data/recipes.json")
+        ]);
 
         const openInspector = initInspector(
             document.getElementById("ability-inspector"),
@@ -132,16 +191,34 @@ async function start() {
             scenarios
         );
 
+        const updateOffensive = initOffensive(
+            document.getElementById("offensive-content"),
+            offensiveItems,
+            items,
+            scenarios
+        );
+
+        initProgression(
+            document.getElementById("progression-content"),
+            recipes
+        );
+
         initRoster(
             document.querySelector(".filter-grid"),
             document.querySelector(".champion-grid"),
             champions,
             champion => {
-                selectChampion(champion, openInspector, updateSandbox);
+                selectChampion(
+                    champion,
+                    openInspector,
+                    updateSandbox,
+                    updateOffensive
+                );
             }
         );
 
         updateNavigation();
+        showMode("defensive");
         showPage("roster", false);
 
     } catch (error) {

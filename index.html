@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -32,8 +31,6 @@
     </header>
 
     <main>
-        <!-- SCREEN 1: CHAMPION PICKER -->
-
         <section id="roster-page">
             <div class="page-heading">
                 <h2>Choose Your Champion</h2>
@@ -45,14 +42,11 @@
 
             <div class="filter-panel">
                 <h3>Find Your Champion</h3>
-
                 <div class="filter-grid"></div>
             </div>
 
             <div class="champion-grid"></div>
         </section>
-
-        <!-- SCREEN 2: ABILITY INSPECTOR -->
 
         <section id="abilities-page" hidden>
             <div class="page-heading">
@@ -66,27 +60,96 @@
             <div id="ability-inspector"></div>
         </section>
 
-        <!-- SCREEN 3: COMBAT SANDBOX -->
-
         <section id="sandbox-page" hidden>
             <div class="page-heading">
                 <h2>Combat Sandbox</h2>
                 <p>
-                    Test defensive items against incoming attacks
-                    and see how your choices affect survival.
+                    Experiment with equipment and learn how your
+                    item choices affect combat and item progression.
                 </p>
             </div>
 
-            <div class="sandbox-intro" id="sandbox-intro">
-                <strong id="sandbox-intro-title">Practice Scenario: Garen</strong>
-                <p id="sandbox-intro-desc">
-                    This exercise uses Garen to demonstrate
-                    how defensive items work against Annie
-                    and Ashe.
-                </p>
+            <div class="sandbox-modes"
+                 role="group"
+                 aria-label="Practice mode">
+
+                <button id="defensive-mode-btn"
+                        type="button"
+                        class="active"
+                        aria-pressed="true"
+                        aria-controls="defensive-mode">
+                    Defensive Practice
+                </button>
+
+                <button id="offensive-mode-btn"
+                        type="button"
+                        aria-pressed="false"
+                        aria-controls="offensive-mode">
+                    Offensive Practice
+                </button>
+
+                <button id="progression-mode-btn"
+                        type="button"
+                        aria-pressed="false"
+                        aria-controls="progression-mode">
+                    Item Progression
+                </button>
             </div>
 
-            <div id="sandbox-content"></div>
+            <div id="defensive-mode">
+                <div class="sandbox-intro" id="sandbox-intro">
+                    <strong id="sandbox-intro-title">
+                        Defensive Practice
+                    </strong>
+
+                    <p id="sandbox-intro-desc">
+                        Learn how defensive items help your champion
+                        survive incoming attacks.
+                    </p>
+                </div>
+
+                <div id="sandbox-content"></div>
+            </div>
+
+            <div id="offensive-mode" hidden>
+                <div class="sandbox-intro">
+                    <strong id="offensive-intro-title">
+                        Offensive Practice
+                    </strong>
+
+                    <p id="offensive-intro-desc">
+                        Learn how offensive items increase the damage
+                        your champion deals.
+                    </p>
+                </div>
+
+                <div id="offensive-content"></div>
+            </div>
+
+            <div id="progression-mode" hidden>
+                <div class="sandbox-intro">
+                    <strong id="progression-intro-title">
+                        Practice Scenario: Item Progression
+                    </strong>
+
+                    <p>
+                        Players don't always have enough gold to
+                        afford the completed item they want.
+                        Instead, they make trips back to base
+                        throughout the game to purchase smaller
+                        components and gradually build toward
+                        their desired items.
+                    </p>
+
+                    <p>
+                        Practice spending your gold effectively
+                        across multiple shop visits to complete
+                        your target item.
+                    </p>
+                </div>
+
+                <div id="progression-content"></div>
+            </div>
 
             <div class="page-navigation">
                 <button id="sandbox-back" class="secondary-button">

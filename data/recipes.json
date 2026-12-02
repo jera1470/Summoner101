@@ -1,0 +1,178 @@
+[
+    {
+        "id": "deathcap",
+        "name": "Rabadon's Deathcap",
+        "description": "A powerful offensive item that increases Ability Power.",
+        "cost": 3600,
+        "combineCost": 1100,
+        "components": [
+            "rod",
+            "rod"
+        ],
+        "shopVisits": [
+            1500,
+            1250,
+            850
+        ],
+        "shopItems": [
+            {
+                "id": "rod",
+                "name": "Needlessly Large Rod",
+                "cost": 1250,
+                "description": "+65 Ability Power",
+                "abilityPower": 65
+            },
+            {
+                "id": "tome",
+                "name": "Amplifying Tome",
+                "cost": 400,
+                "description": "+20 Ability Power",
+                "abilityPower": 20
+            },
+            {
+                "id": "sword",
+                "name": "Long Sword",
+                "cost": 350,
+                "description": "+10 Attack Damage",
+                "attackDamage": 10
+            }
+        ],
+        "completedItem": {
+            "abilityPower": 140,
+            "description": "+140 Ability Power"
+        }
+    },
+    {
+        "id": "infinityedge",
+        "name": "Infinity Edge",
+        "description": "A powerful offensive item that increases Attack Damage and improves critical strikes.",
+        "cost": 3500,
+        "combineCost": 725,
+        "components": [
+            "bfsword",
+            "pickaxe",
+            "cloak"
+        ],
+        "shopVisits": [
+            1400,
+            800,
+            1300
+        ],
+        "shopItems": [
+            {
+                "id": "bfsword",
+                "name": "B. F. Sword",
+                "cost": 1300,
+                "description": "+40 Attack Damage",
+                "attackDamage": 40
+            },
+            {
+                "id": "pickaxe",
+                "name": "Pickaxe",
+                "cost": 875,
+                "description": "+25 Attack Damage",
+                "attackDamage": 25
+            },
+            {
+                "id": "cloak",
+                "name": "Cloak of Agility",
+                "cost": 600,
+                "description": "+15% Critical Strike Chance",
+                "criticalChance": 15
+            },
+            {
+                "id": "sword",
+                "name": "Long Sword",
+                "cost": 350,
+                "description": "+10 Attack Damage",
+                "attackDamage": 10
+            },
+            {
+                "id": "tome",
+                "name": "Amplifying Tome",
+                "cost": 400,
+                "description": "+20 Ability Power",
+                "abilityPower": 20
+            },
+            {
+                "id": "ruby",
+                "name": "Ruby Crystal",
+                "cost": 400,
+                "description": "+150 Health",
+                "health": 150
+            }
+        ],
+        "completedItem": {
+            "attackDamage": 75,
+            "criticalChance": 25,
+            "criticalDamage": 30,
+            "description": "+75 Attack Damage, +25% Critical Strike Chance, +30% Critical Strike Damage"
+        }
+    },
+    {
+        "id": "thornmail",
+        "name": "Thornmail",
+        "description": "A defensive item that provides Armor and Health. Its passive also damages attackers and reduces their healing.",
+        "cost": 2450,
+        "combineCost": 450,
+        "components": [
+            "bramble",
+            "chainvest",
+            "ruby"
+        ],
+        "shopVisits": [
+            900,
+            750,
+            800
+        ],
+        "shopItems": [
+            {
+                "id": "bramble",
+                "name": "Bramble Vest",
+                "cost": 800,
+                "description": "+30 Armor",
+                "armor": 30
+            },
+            {
+                "id": "chainvest",
+                "name": "Chain Vest",
+                "cost": 800,
+                "description": "+40 Armor",
+                "armor": 40
+            },
+            {
+                "id": "ruby",
+                "name": "Ruby Crystal",
+                "cost": 400,
+                "description": "+150 Health",
+                "health": 150
+            },
+            {
+                "id": "cloth",
+                "name": "Cloth Armor",
+                "cost": 300,
+                "description": "+15 Armor",
+                "armor": 15
+            },
+            {
+                "id": "mantle",
+                "name": "Null-Magic Mantle",
+                "cost": 450,
+                "description": "+25 Magic Resist",
+                "magicResist": 25
+            },
+            {
+                "id": "sword",
+                "name": "Long Sword",
+                "cost": 350,
+                "description": "+10 Attack Damage",
+                "attackDamage": 10
+            }
+        ],
+        "completedItem": {
+            "armor": 75,
+            "health": 150,
+            "description": "+75 Armor, +150 Health"
+        }
+    }
+]
