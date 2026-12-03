@@ -1,0 +1,26 @@
+[
+    {
+        "id": "sword",
+        "name": "Long Sword",
+        "cost": 350,
+        "attackDamage": 10,
+        "abilityPower": 0,
+        "description": "+10 Attack Damage"
+    },
+    {
+        "id": "tome",
+        "name": "Amplifying Tome",
+        "cost": 400,
+        "attackDamage": 0,
+        "abilityPower": 20,
+        "description": "+20 Ability Power"
+    },
+    {
+        "id": "pickaxe",
+        "name": "Pickaxe",
+        "cost": 875,
+        "attackDamage": 25,
+        "abilityPower": 0,
+        "description": "+25 Attack Damage"
+    }
+]

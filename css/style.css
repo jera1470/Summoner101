@@ -1025,3 +1025,471 @@ main {
         transition: none;
     }
 }
+.sandbox-modes {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
+    margin-bottom: 26px;
+}
+
+.sandbox-modes button {
+    min-height: 48px;
+    font-size: 15px;
+    font-weight: 600;
+}
+
+.sandbox-modes button.active {
+    background: var(--gold);
+    color: var(--background);
+    border-color: var(--gold);
+}
+
+.sandbox-modes button.active:hover {
+    background: #ffe08a;
+    border-color: #ffe08a;
+}
+
+#offensive-content {
+    margin-top: 32px;
+}
+
+#offensive-content .enemy-controls {
+    min-width: 220px;
+}
+
+#offensive-content .enemy-labels p {
+    margin: 12px 0 0;
+    font-size: 14px;
+    line-height: 1.6;
+}
+
+.enemy-equipped-item {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 14px;
+    margin: 0 0 20px;
+    background: var(--header);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+}
+
+.enemy-equipped-item .item-icon {
+    width: 48px;
+    height: 48px;
+}
+
+.enemy-equipped-item strong {
+    display: block;
+    color: var(--gold);
+    font-size: 14px;
+    margin-bottom: 6px;
+}
+
+.enemy-equipped-item small {
+    display: block;
+    font-size: 13px;
+}
+
+.threat-fill.offensive-baseline {
+    background: #8495ae;
+}
+
+@media (max-width: 700px) {
+    #offensive-content .enemy-controls {
+        min-width: 0;
+        width: 100%;
+    }
+}
+
+@media (max-width: 420px) {
+    .sandbox-modes {
+        gap: 10px;
+    }
+
+    .sandbox-modes button {
+        padding: 10px;
+        font-size: 13px;
+    }
+}
+#offensive-content .offensive-comparison {
+    gap: 18px;
+    margin: 20px 0;
+}
+
+#offensive-content .offensive-health-track {
+    position: relative;
+    width: 100%;
+    height: 24px;
+    background: var(--green);
+    border-radius: 5px;
+    overflow: hidden;
+}
+
+#offensive-content .offensive-damage-overlay {
+    position: absolute;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    background: var(--red);
+    transition: width 0.25s ease;
+}
+
+#offensive-content .offensive-result {
+    font-size: 13px;
+}
+
+#offensive-content .offensive-result.outcome-safe {
+    font-weight: 600;
+}
+
+#offensive-content .offensive-health-legend {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px 24px;
+    color: var(--muted);
+    font-size: 12px;
+}
+
+#offensive-content .offensive-legend-item {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+}
+
+#offensive-content .offensive-legend-color {
+    display: inline-block;
+    width: 12px;
+    height: 12px;
+    border-radius: 2px;
+    flex-shrink: 0;
+}
+
+#offensive-content .remaining-color {
+    background: var(--green);
+}
+
+#offensive-content .damage-color {
+    background: var(--red);
+}
+
+#offensive-content .comparison-summary {
+    padding-top: 12px;
+    border-top: 1px solid var(--border);
+}
+
+@media (max-width: 600px) {
+    #offensive-content .offensive-comparison {
+        gap: 15px;
+    }
+
+    #offensive-content .offensive-health-track {
+        height: 22px;
+    }
+
+    #offensive-content .offensive-health-legend {
+        gap: 10px 16px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    #offensive-content .offensive-damage-overlay {
+        transition: none;
+    }
+}
+.sandbox-modes {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+#progression-content {
+    margin-top: 32px;
+}
+
+.shop-visit-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 16px;
+    margin-bottom: 24px;
+}
+
+.shop-visit-card {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    min-height: 115px;
+    padding: 18px;
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 7px;
+    text-align: center;
+}
+
+.shop-visit-card.current {
+    background: #314565;
+    border-color: var(--gold);
+    box-shadow: inset 0 0 0 1px var(--gold);
+}
+
+.shop-visit-card.visited {
+    border-color: var(--green);
+}
+
+.shop-visit-card strong {
+    color: var(--text);
+    font-size: 16px;
+}
+
+.shop-visit-card.current strong {
+    color: var(--gold);
+}
+
+.shop-visit-card.visited strong {
+    color: var(--green);
+}
+
+.build-price {
+    color: var(--gold);
+}
+
+.progression-summary {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 12px 24px;
+    margin: 18px 0;
+    font-size: 14px;
+}
+
+.progression-summary strong {
+    font-size: 19px;
+}
+
+.progression-target-controls {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    width: 100%;
+    max-width: 300px;
+    margin-left: auto;
+    margin-bottom: 20px;
+}
+
+.build-tree {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 30px 16px;
+    margin: 24px 0;
+    background: var(--header);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+}
+
+.build-node {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+    width: 100%;
+    max-width: 220px;
+    padding: 18px 12px;
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 7px;
+    text-align: center;
+    overflow-wrap: anywhere;
+}
+
+.build-node.target-node {
+    max-width: 260px;
+    border: 2px solid var(--gold);
+}
+
+.build-node.owned {
+    border-color: var(--green);
+}
+
+.build-node strong {
+    color: var(--gold);
+    font-size: 15px;
+}
+
+.build-node span {
+    font-size: 13px;
+}
+
+.build-icon {
+    display: block;
+    width: 72px;
+    height: 72px;
+    object-fit: contain;
+    border: 1px solid var(--border);
+    border-radius: 5px;
+}
+
+.target-node .build-icon {
+    width: 88px;
+    height: 88px;
+}
+
+.build-tree-connector {
+    width: 2px;
+    height: 28px;
+    background: #647895;
+}
+
+.build-children {
+    display: grid;
+    grid-template-columns:
+        repeat(var(--component-count), minmax(0, 1fr));
+    width: 100%;
+    max-width: 650px;
+}
+
+.build-child {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 0 12px;
+}
+
+.build-child::before {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 2px;
+    background: #647895;
+    content: "";
+}
+
+.build-child:first-child::before {
+    left: 50%;
+}
+
+.build-child:last-child::before {
+    right: 50%;
+}
+
+.build-child:only-child::before {
+    display: none;
+}
+
+.build-child-line {
+    width: 2px;
+    height: 28px;
+    background: #647895;
+}
+
+.build-child.owned .build-child-line {
+    background: var(--green);
+}
+
+.progression-track {
+    width: 100%;
+    height: 14px;
+    background: #35445c;
+    border-radius: 5px;
+    overflow: hidden;
+}
+
+.progression-fill {
+    height: 100%;
+    background: var(--green);
+    transition: width 0.25s ease;
+}
+
+.complete-item-button,
+.return-base-button {
+    width: 100%;
+    min-height: 46px;
+    margin-top: 12px;
+    font-weight: 600;
+}
+
+.complete-item-button:not(:disabled) {
+    background: var(--gold);
+    color: var(--background);
+    border-color: var(--gold);
+}
+
+.complete-item-button:hover:not(:disabled) {
+    background: #ffe08a;
+    border-color: #ffe08a;
+}
+
+.return-base-button:not(:disabled) {
+    border-color: var(--gold);
+    color: var(--gold);
+}
+
+@media (max-width: 700px) {
+    .shop-visit-grid {
+        gap: 10px;
+    }
+
+    .shop-visit-card {
+        min-height: 100px;
+        padding: 12px 8px;
+    }
+
+    .build-child {
+        padding: 0 6px;
+    }
+
+    .build-node {
+        padding: 14px 8px;
+    }
+
+    .build-icon {
+        width: 60px;
+        height: 60px;
+    }
+
+    .progression-target-controls {
+        max-width: 100%;
+    }
+}
+
+@media (max-width: 480px) {
+    .sandbox-modes {
+        gap: 8px;
+    }
+
+    .sandbox-modes button {
+        padding: 10px 5px;
+        font-size: 12px;
+    }
+
+    .shop-visit-card strong {
+        font-size: 13px;
+    }
+
+    .shop-visit-card span,
+    .shop-visit-card small {
+        font-size: 11px;
+    }
+
+    .build-tree {
+        padding: 20px 8px;
+    }
+
+    .build-node strong {
+        font-size: 12px;
+    }
+
+    .build-node span {
+        font-size: 11px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .progression-fill {
+        transition: none;
+    }
+}
